@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Biblioteca</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px;">
+
+    <h1>📚 Sistema de Biblioteca</h1>
+    <hr>
+    
+    <h2>Libros Disponibles</h2>
+    <ul>
+        {% for libro in libros %}
+            <li>
+                <strong>{{ libro.titulo }}</strong> - {{ libro.autor }}
+                {% if libro.disponible %}
+                    <span style="color: green;">(Disponible)</span>
+                {% else %}
+                    <span style="color: red;">(Prestado)</span>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No hay libros registrados en el sistema todavía.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
